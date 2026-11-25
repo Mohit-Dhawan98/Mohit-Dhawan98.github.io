@@ -1,0 +1,21 @@
+{
+ "from": "painting.html?capture=1&subject=portrait&algo=numbers",
+ "crop_kit_px": [
+  156,
+  120,
+  876,
+  1020
+ ],
+ "size": [
+  400,
+  500
+ ],
+ "seconds": 12.0,
+ "fps": 24,
+ "head_in_crop": {
+  "x": 0.08499474704354679,
+  "y": 0.08353586394591776,
+  "w": 0.8348620568483748,
+  "h": 0.6678896454786999
+ }
+}

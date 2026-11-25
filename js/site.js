@@ -1,4 +1,4 @@
-/* Shared behaviour for every page: sound and haptics, theme, the way back, (i) tags, copy, reveals, the reading line,
+/* Shared behaviour for every page: sound and haptics, the way back, (i) tags, copy, reveals, the reading line,
    figure motion, image lightbox, and the seam under the band. No dependencies. Exposes window.motion. */
 (function () {
   "use strict";
@@ -93,27 +93,13 @@
   const haptic = name => { if (!coarse || !navigator.vibrate || !sound.on) return; const now = performance.now(); if (now - hLast < 35) return; hLast = now; try { navigator.vibrate(HAPTIC[name] || 8); } catch (e) {} };
   window.motion = { reduced, sound, haptic };
 
-  /* ---- Theme: follows the system until the switch is used. Everything follows it. The change is one soft-edged circle
-     from the switch over the whole page; canvases redraw inside it so the new frame is finished, and nothing eases inside it. ---- */
-  const isDark = () => getComputedStyle(root).colorScheme.indexOf("dark") >= 0;
-  const themeColor = () => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(root).getPropertyValue("--b-bg").trim() || "#000"; };
-  function theme(btn) {
-    const dark = !isDark();
-    const apply = () => { root.dataset.theme = dark ? "dark" : "light"; try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {} $$("[data-theme-toggle]").forEach(b => b.setAttribute("aria-pressed", String(dark))); themeColor(); document.dispatchEvent(new CustomEvent("themechange")); };
-    const r = btn.getBoundingClientRect(); sound.play("toggle", r.left + r.width / 2); haptic("tap");
-    if (!document.startViewTransition || reduced) return apply();
-    root.style.setProperty("--vx", r.left + r.width / 2 + "px"); root.style.setProperty("--vy", r.top + r.height / 2 + "px");
-    root.classList.add("vt"); document.startViewTransition(apply).finished.finally(() => root.classList.remove("vt"));
-  }
-  $$("[data-theme-toggle]").forEach(b => b.setAttribute("aria-pressed", String(isDark())));
-  themeColor(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", themeColor);
+  /* ---- Theme: dark only (2026-11-17), set in the page's HTML and CSS; nothing to switch. ---- */
 
   /* ---- One click handler ---- */
   document.addEventListener("click", e => {
     const t = e.target.closest("a, button"); if (!t) return;
     const x = e.clientX || (t.getBoundingClientRect().left + t.getBoundingClientRect().width / 2);
     if (t.matches("[data-sound-toggle]")) { sound.set(!sound.on); haptic("tap"); return sound.play("toggle", x); }
-    if (t.matches("[data-theme-toggle]")) return theme(t);
     if (t.matches("[data-copy]")) {
       const done = () => { t.classList.add("copied"); sound.play("success", x); haptic("success"); const n = t.querySelector("[data-copy-note]"); if (n) n.textContent = "Copied to the clipboard"; clearTimeout(t._t); t._t = setTimeout(() => { t.classList.remove("copied"); if (n) n.textContent = ""; }, 1800); };
       return void (navigator.clipboard ? navigator.clipboard.writeText(t.dataset.copy) : Promise.reject()).then(done, () => {});

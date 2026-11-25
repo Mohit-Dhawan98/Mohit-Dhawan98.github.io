@@ -40,7 +40,6 @@ Instagram: https://www.instagram.com/releasenotes.md/
 ## Pages
 
 - index.html: who he is
-- help/index.html: how I help, the three fields
 - work/index.html: the projects, grouped by kind, then the writing and a plain list
 - projects/<name>.html and work/mutual-match.html: one page per project
 - writing/index.html: writing

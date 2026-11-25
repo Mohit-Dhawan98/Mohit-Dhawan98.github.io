@@ -1,7 +1,7 @@
 /* Mohit Dhawan. Two design languages:
    Descent, a black band with a live code-drawn canvas (five greys, one orange; the dot-matrix face only for large display lines),
-   and Margin, a narrow serif reading column with quiet notes, light and dark with one switch.
-   The black band is black in both themes; everything below follows the theme. */
+   and Margin, a narrow serif reading column with quiet notes. Dark only, no theme switch (2026-11-17).
+   The landing page (/) does not use this file: its styles are inlined by tools/build_site.py from the lab prototype. */
 
 :root {
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -9,18 +9,15 @@
   --mono: "Fragment Mono", ui-monospace, Menlo, Consolas, monospace;
   --dot: "Doto", "Fragment Mono", monospace;
   --hot: #ff5904;
-  /* the band (bar, hero, How I help): its own ground, highlight, text and four greys, themed with the page */
-  --f-bg: #efede8; --f-panel: #e4e1da; --f-line: #d6d2c9; --f-line2: #c3bfb5; --f-edge: #a29e95; --f-edge2: #8a867d; --f-bar: #7d7a74; --f-mute: #66635d; --f-ink2: #3c3a36; --f-ink: #1d1c1a; --f-hotbg: #fde3d3; --f-hottx: #a83a00; --f-okbg: #dcf1e6; --f-oktx: #1d7a52; --f-badbg: #fbe2de; --f-badtx: #b3372a;
-  --b-bg: #eceae4; --b-hi: #121211; --b-tx: #34322e; --k1: #d6d3cb; --k2: #aaa69d; --k3: #66635d; --k4: #2a2926;
-  --bg: #f4f3f0; --ink: #1d1c1a; --ink2: #44423e; --muted: #6a6762; --rule: #dddbd5; --faint: #c6c3bc; --wash: #eae8e3; --hot-ink: #b84000; --lit: #fbe3d4;
+  /* dark only (his decision, 2026-11-17): one set of colours, no theme switch. The band (bar, How I help) stays black, the page is #111110 */
+  --f-bg: #161616; --f-panel: #1f1f1f; --f-line: #2b2b2b; --f-line2: #3a3a3a; --f-edge: #4a4a4a; --f-edge2: #6a6a6a; --f-bar: #8a8a86; --f-mute: #9a9793; --f-ink2: #cdcac6; --f-ink: #ecebe8; --f-hotbg: #2b1408; --f-hottx: #ffb48a; --f-okbg: #13261d; --f-oktx: #8fe3bf; --f-badbg: #2a1512; --f-badtx: #ff9d91; --b-bg: #000; --b-hi: #fff; --b-tx: #d2d0cc; --k1: #262626; --k2: #545454; --k3: #9a9a9a; --k4: #e8e8e8; --bg: #111110; --ink: #ebe9e4; --ink2: #c9c6c0; --muted: #9b9892; --rule: #2c2b29; --faint: #454340; --wash: #1c1b1a; --hot-ink: #ff8a4d; --lit: #3a1c0b;
+  color-scheme: dark;
   --col: 600px; --side: 230px; --gap: 64px; --pad: 24px; --bar: 52px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --spring: linear(0, 0.047, 0.165, 0.321, 0.49, 0.654, 0.799, 0.918, 1.008, 1.071, 1.108, 1.124, 1.125, 1.114, 1.096, 1.075, 1.054, 1.035, 1.018, 1.004, 0.995, 0.988, 0.985, 0.984, 0.985, 0.987, 0.989, 0.992, 0.994, 0.997, 0.999, 1, 1.001, 1.002, 1.002, 1.002, 1.002, 1.001, 1.001, 1);
   --spring-soft: linear(0, 0.06, 0.2, 0.37, 0.54, 0.69, 0.81, 0.9, 0.96, 1, 1.02, 1.03, 1.03, 1.025, 1.018, 1.01, 1.005, 1.001, 1);
 }
-:root[data-theme="dark"] { --f-bg: #161616; --f-panel: #1f1f1f; --f-line: #2b2b2b; --f-line2: #3a3a3a; --f-edge: #4a4a4a; --f-edge2: #6a6a6a; --f-bar: #8a8a86; --f-mute: #9a9793; --f-ink2: #cdcac6; --f-ink: #ecebe8; --f-hotbg: #2b1408; --f-hottx: #ffb48a; --f-okbg: #13261d; --f-oktx: #8fe3bf; --f-badbg: #2a1512; --f-badtx: #ff9d91; --b-bg: #000; --b-hi: #fff; --b-tx: #d2d0cc; --k1: #262626; --k2: #545454; --k3: #9a9a9a; --k4: #e8e8e8; --bg: #111110; --ink: #ebe9e4; --ink2: #c9c6c0; --muted: #9b9892; --rule: #2c2b29; --faint: #454340; --wash: #1c1b1a; --hot-ink: #ff8a4d; --lit: #3a1c0b; color-scheme: dark; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --f-bg: #161616; --f-panel: #1f1f1f; --f-line: #2b2b2b; --f-line2: #3a3a3a; --f-edge: #4a4a4a; --f-edge2: #6a6a6a; --f-bar: #8a8a86; --f-mute: #9a9793; --f-ink2: #cdcac6; --f-ink: #ecebe8; --f-hotbg: #2b1408; --f-hottx: #ffb48a; --f-okbg: #13261d; --f-oktx: #8fe3bf; --f-badbg: #2a1512; --f-badtx: #ff9d91; --b-bg: #000; --b-hi: #fff; --b-tx: #d2d0cc; --k1: #262626; --k2: #545454; --k3: #9a9a9a; --k4: #e8e8e8; --bg: #111110; --ink: #ebe9e4; --ink2: #c9c6c0; --muted: #9b9892; --rule: #2c2b29; --faint: #454340; --wash: #1c1b1a; --hot-ink: #ff8a4d; --lit: #3a1c0b; color-scheme: dark; } }
 
 *, ::before, ::after { box-sizing: border-box; }
 html { background: var(--bg); overflow-x: clip; scroll-padding-top: calc(var(--bar) + 20px); -webkit-text-size-adjust: 100%; }
@@ -58,11 +55,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .sound-off .snd .w1, .sound-off .snd .w2 { opacity: 0; transform: scale(.3); } .sound-off .snd .x { opacity: 1; transform: none; }
 .snd span { min-width: 9ch; }
 .sound-off .snd { color: var(--k3); }
-.thm { width: 34px; height: 34px; display: inline-grid; place-items: center; color: var(--k4); margin: 0 -8px; transition: transform .4s var(--spring), color .2s; }
-.thm:hover { color: var(--b-hi); } .thm:active { transform: scale(.86); }
-.thm svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .6s var(--spring); }
-.thm:hover svg { transform: rotate(24deg); }
-.thm .moon, [data-theme="dark"] .thm .sun { display: none; } [data-theme="dark"] .thm .moon { display: block; }
 
 .hero { height: calc(88svh - var(--bar)); min-height: 520px; overflow: hidden; cursor: crosshair; display: grid; grid-template: "tl tl" 1fr "bl hud" auto / 1fr auto; gap: 0 24px; padding-bottom: 18px; }
 .hero-cv { position: absolute; left: 0; top: 0; image-rendering: crisp-edges; image-rendering: pixelated; }
@@ -321,12 +313,6 @@ html:active-view-transition-type(back)::view-transition-new(root) { animation: v
 .copy-i > :last-child { opacity: 0; transform: scale(.5); color: var(--hot-ink); } .copy.copied .copy-i > :first-child { opacity: 0; transform: scale(.5); } .copy.copied .copy-i > :last-child { opacity: 1; transform: none; }
 .foot { width: calc(100% - var(--pad) * 2); max-width: calc(var(--col) + var(--gap) + var(--side)); margin: 0 auto; padding: 18px 0 40px; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font: 12px/1.6 var(--mono); color: var(--muted); border-top: 1px solid var(--rule); }
 
-/* The theme change opens as a circle from the switch. */
-html.vt *, html.vt *::before, html.vt *::after { transition: none !important; }   /* nothing eases between themes inside the snapshot */
-html.vt .bar, html.vt [style*=view-transition-name] { view-transition-name: none !important; }   /* the theme change is one circle over the whole page, bar included */
-html.vt::view-transition-old(root) { animation: none; opacity: 1; }
-html.vt::view-transition-new(root) { animation: vt-open .8s var(--ease-in-out) both; }
-@keyframes vt-open { from { clip-path: circle(0 at var(--vx) var(--vy)); } to { clip-path: circle(150vmax at var(--vx) var(--vy)); } }
 
 /* ---------- Deep-dive pages ---------- */
 .dd { max-width: 728px; }
@@ -423,7 +409,7 @@ html.vt::view-transition-new(root) { animation: vt-open .8s var(--ease-in-out) b
 .f2-r.hot .fbar i { background: repeating-linear-gradient(90deg, #ff5904 0 2px, var(--f-bg) 2px 3px); }
 .fbar b { font-weight: 400; color: var(--f-ink); white-space: nowrap; }
 .f2-n { margin: 2px 0 2px; padding: 7px 10px; border-left: 2px solid var(--f-edge2); font: 11.5px/1.45 var(--mono) !important; color: var(--f-mute) !important; }
-[data-theme="dark"] .fig-in { border-color: var(--f-line); }
+.fig-in { border-color: var(--f-line); }
 .fbar.fdot::before { height: 1px; background: var(--f-edge); }
 .fbar.fdot i { width: 10px; height: 10px; border-radius: 50%; background: var(--f-bar); margin-left: calc(var(--v) - 5px); }
 .f2-r.hot .fbar.fdot i { background: var(--f-bar); }
@@ -470,7 +456,7 @@ html.vt::view-transition-new(root) { animation: vt-open .8s var(--ease-in-out) b
   .stage.live .stage-steps { top: auto; bottom: 22px; right: 14px; transform: none; grid-auto-flow: column; }
   .stage.still .state { grid-template-columns: minmax(0, 1fr); } .stage.still .state-cv { grid-column: 1; grid-row: auto; height: 260px; } 
   :root { --pad: 20px; }
-  .nav { font: 13px/1 var(--sans); padding: 0 14px; gap: 8px; } .nav-links { gap: 13px; } .nav-links a { white-space: nowrap; } .nav-name { font-size: 16.5px; } .thm { width: 28px; margin: 0 -6px 0 -4px; } .snd span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .nav { font: 13px/1 var(--sans); padding: 0 14px; gap: 8px; } .nav-links { gap: 13px; } .nav-links a { white-space: nowrap; } .nav-name { font-size: 16.5px; } .snd span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .hero { grid-template: "tl" 1fr "bl" auto "hud" auto / 1fr; height: calc(86svh - var(--bar)); min-height: 560px; gap: 10px; }
   .hero-tl { padding-top: 10px; }
   .motto { font-size: 18px; }
@@ -498,7 +484,7 @@ html.vt::view-transition-new(root) { animation: vt-open .8s var(--ease-in-out) b
   .car-b[data-car="1"]:hover svg { transform: translateX(3px); } .car-b[data-car="-1"]:hover svg { transform: translateX(-3px); }
 }
 /* Presses: text buttons compress to .97, icon buttons to .92, large blocks drop a pixel; all spring back. */
-.thm:active, .hbtn:active, .car-b:active, .itag:active, .me-x:active, .back-fab:active { transform: scale(.92); }
+.hbtn:active, .car-b:active, .itag:active, .me-x:active, .back-fab:active { transform: scale(.92); }
 .view:active, .copy:active, .hpaint:active, .back:active { transform: scale(.97); }
 .door, .card-a { transition-property: border-color, transform, box-shadow, background-color; }
 .door:active .door-t { transform: translateY(1px); transition: transform .15s var(--ease-out); }
@@ -517,11 +503,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 9px; border: 2px solid var(--bg); } ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 /* No flash on How I help: the panels stay hidden until the stage has taken them over. */
 html.js .stage:not(.live):not(.still) .state { visibility: hidden; }
-/* The theme switch: the sun and moon cross over in one place. */
-.thm { display: inline-grid; } .thm svg { grid-area: 1 / 1; display: block !important; transition: opacity .2s var(--ease-out), transform .5s var(--spring); }
-.thm .moon { opacity: 0; transform: rotate(-90deg) scale(.6); }
-[data-theme="dark"] .thm .sun { opacity: 0; transform: rotate(90deg) scale(.6); } [data-theme="dark"] .thm .moon { opacity: 1; transform: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .thm .sun { opacity: 0; transform: rotate(90deg) scale(.6); } :root:not([data-theme]) .thm .moon { opacity: 1; transform: none; } }
 /* The speaker answers when a sound plays, and wiggles once if the browser has not let sound start yet. */
 .snd .w1, .snd .w2 { transition: opacity .25s, transform .16s var(--ease-out); }
 .sound-pulse .snd .w1 { transform: scale(1.18); } .sound-pulse .snd .w2 { transform: scale(1.12); transition-delay: 30ms; }
@@ -546,10 +527,6 @@ html.js .stage:not(.live):not(.still) .state { visibility: hidden; }
 @keyframes vt-out-back { to { opacity: 0; transform: translateX(12px); filter: blur(6px); } }
 @keyframes vt-in-back { from { opacity: 0; transform: translateX(-16px); filter: blur(6px); } }
 ::view-transition-group(*) { animation-duration: .5s; }
-/* The theme change: a circle from the switch with a soft edge, over every part of the page. */
-@property --theme-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
-html.vt::view-transition-new(root) { animation: theme-in 1s var(--ease-in-out) both; -webkit-mask-image: radial-gradient(circle at var(--vx) var(--vy), #000 var(--theme-r), transparent calc(var(--theme-r) + 12vmax)); mask-image: radial-gradient(circle at var(--vx) var(--vy), #000 var(--theme-r), transparent calc(var(--theme-r) + 12vmax)); clip-path: none; }
-@keyframes theme-in { from { --theme-r: -12vmax; } to { --theme-r: 160vmax; } }
 @media (prefers-reduced-motion: reduce) { .lightbox, .lightbox.on { transition: none; } .read-line { display: none; } }
 .dd .back-row .crumb, .back-row .crumb { font: 12.5px/1.5 var(--mono); color: var(--muted); }
 /* Figure 2 of the case study: the bars grow and the dots travel once, when the figure arrives. */

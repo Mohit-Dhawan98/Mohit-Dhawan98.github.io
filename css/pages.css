@@ -1,5 +1,5 @@
 /* Styles for the inner pages only: project deep dives, and the redirect stub.
-   Loaded after site.css. Colours come from the site tokens, so both themes follow. */
+   Loaded after site.css. Colours come from the site tokens (dark only). */
 
 /* A row of real images inside a deep dive: input, working sheet, result. */
 .shots { margin: 28px 0 8px; }

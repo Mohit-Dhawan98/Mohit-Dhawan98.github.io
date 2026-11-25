@@ -3,8 +3,8 @@
  "short_name": "Mohit",
  "start_url": "/",
  "display": "browser",
- "background_color": "#f4f3f0",
- "theme_color": "#eceae4",
+ "background_color": "#111110",
+ "theme_color": "#111110",
  "icons": [
   {
    "src": "/favicon.svg",
