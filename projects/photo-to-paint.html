@@ -31,6 +31,8 @@
 </script>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/painting.css">
+<link rel="modulepreload" href="../js/painting.bundle.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -44,40 +46,43 @@
     </div>
   </nav><span class="read-line" aria-hidden="true"></span>
 </header><canvas class="seam" aria-hidden="true"></canvas>
-<main class="page dd project" id="main" data-voice-page="project:photo-to-paint">
-  <nav class="back-row" aria-label="Back and breadcrumb"><a class="back" href="../work/index.html#p-photo-to-paint" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11.5 6.5L6 12l5.5 5.5"/></svg><span>Work</span></a><p class="crumb"><a href="../index.html">Home</a><i aria-hidden="true">/</i> <a href="../work/index.html">Work</a><i aria-hidden="true">/</i> <span aria-current="page">photo-to-paint</span></p></nav>
-  <h1 style="view-transition-name:p-photo-to-paint">photo-to-paint</h1>
-  <p class="lede">Turns a photo into a paint-by-numbers kit you can print and paint, from the assessment to the painting guide.</p>
+<main class="page dd project has-piece" id="main" data-voice-page="project:photo-to-paint">
+  <section class="p2p-stage" aria-label="photo-to-paint, painting itself: a real kit from the tool painted in brush strokes">
+    <div class="p2p-head">
+      <nav class="back-row" aria-label="Back and breadcrumb"><a class="back" href="../work/index.html#p-photo-to-paint" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11.5 6.5L6 12l5.5 5.5"/></svg><span>Work</span></a><p class="crumb"><a href="../index.html">Home</a><i aria-hidden="true">/</i> <a href="../work/index.html">Work</a><i aria-hidden="true">/</i> <span aria-current="page">photo-to-paint</span></p></nav>
+      <h1 style="view-transition-name:p-photo-to-paint">photo-to-paint</h1>
+      <p class="lede">Turns a photo into a paint-by-numbers kit you can print and paint, from the assessment to the painting guide.</p>
+    </div>
+    <script type="application/json" class="p2p-subjects">{"default": "portrait", "subjects": [{"id": "portrait", "name": "Portrait", "source": "a photograph of him, chest crop, the tool's exposure +0.3"}, {"id": "gt-weeks", "name": "The Golden Temple, Edwin Lord Weeks", "source": "The whole Weeks painting: the temple across the water and a flower seller with his basket in the foreground.", "credit": {"title": "The Golden Temple, Amritsar", "artist": "Edwin Lord Weeks (1849–1903)", "date": "c. 1890s", "institution": "Private; sold at Bonhams (lot 80, sale 27766)", "url": "https://commons.wikimedia.org/wiki/File:Painting_of_the_Golden_Temple,_Amritsar,_by_Edwin_Lord_Weeks,_ca.1890%27s.jpg", "licence": "Public domain on Wikimedia Commons, file page tagged {{PD-old-100}}. Weeks died in 1903", "culture": "", "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Painting_of_the_Golden_Temple%2C_Amritsar%2C_by_Edwin_Lord_Weeks%2C_ca.1890%27s.jpg/1920px-Painting_of_the_Golden_Temple%2C_Amritsar%2C_by_Edwin_Lord_Weeks%2C_ca.1890%27s.jpg"}}]}</script>
+    <script>(function () { var b = "../data/kits/portrait/", e = window.__p2pEarly = {}; ["kit.json", "labels.png"].forEach(function (f) { var p = fetch(b + f); p.catch(function () {}); e["portrait/" + f] = p; }); })();</script>
+  </section>
   <dl class="facts"><div><dt>Kind</dt><dd>Art and tools</dd></div><div><dt>Where</dt><dd>Open source</dd></div><div><dt>Links</dt><dd><a class="tlink" href="https://github.com/Mohit-Dhawan98/photo-to-paint" target="_blank" rel="noopener">Repository<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></dd></div></dl>
     <h2>The problem</h2>
   <p>A paint-by-numbers picture is easy to make on a screen. Printed at 50 cm and picked up with a brush, it has slivers too thin to fill and colours no tube matches.</p>
   <h2>What was built</h2>
   <p>A command line tool that writes everything a customer receives: an assessment of the photo, a numbered canvas at true size, a legend, mixing recipes for a real paint set, a painting guide and a preview. Every limit is in millimetres, not pixels.</p>
-  <ul class="results"><li class="note"><b>462</b><span>numbered regions on the astronaut canvas, 52.4 by 52.4 cm</span></li><li class="note"><b>24</b><span>colours, each mixed from a 12-tube acrylic set</span></li><li class="note"><b>2.5 mm</b><span>smallest printed number on the canvas</span></li><li class="note"><b>about 26 s</b><span>for the whole kit on a laptop</span></li></ul>
+  <ul class="results"><li class="note"><b>1,157</b><span>numbered regions on the Golden Temple canvas, 77.1 by 50.7 cm</span></li><li class="note"><b>19</b><span>colours, each mixed from a 12-tube acrylic set</span></li><li class="note"><b>2.5 mm</b><span>smallest printed number on the canvas</span></li><li class="note"><b>about 35 s</b><span>for the whole kit on a laptop</span></li></ul>
   <h2>A walk through one kit</h2>
-  <p>Everything below came from one run of the tool on the public-domain astronaut photo in its demo folder: <code>uv run pbn kit demo/astronaut.png --out kit/</code>. Nothing was retouched.</p>
-  <figure class="pic"><img src="../projects/img/photo-to-paint/1-photo.jpg" width="512" height="512" alt="The input: a public-domain portrait photograph of an astronaut in an orange suit." loading="lazy"><figcaption>1. The photo, cropped to the framing the assessment recommended.</figcaption></figure>
+  <p>Everything below came from one run of the tool on a public-domain painting, Edwin Lord Weeks's <i>The Golden Temple, Amritsar</i> (c. 1890s, via Wikimedia Commons), the second picture in the piece at the top of this page. <code>pbn kit</code> has no scenery switch yet, so the kit was built with <code>--force</code>: <code>uv run pbn kit gt_wm_01.jpg --sheet 84.1x59.4 --force --out kit/</code>. The piece at the top was made from the same picture with <code>pbn generate</code> and a 24-colour palette, which gives 3,566 regions; this kit gives 1,157. Nothing was retouched.</p>
+  <figure class="pic"><img src="../projects/img/photo-to-paint/1-photo.jpg" width="900" height="592" alt="The input: Edwin Lord Weeks&#x27;s painting of the Golden Temple across the water, with a flower seller and his basket in the foreground." loading="lazy"><figcaption>1. The painting, whole: with no face found, the assessment proposed no other crop. Edwin Lord Weeks, <i>The Golden Temple, Amritsar</i>, c. 1890s, public domain via Wikimedia Commons.</figcaption></figure>
   <h2>Will this photo make a good kit?</h2>
-  <p>Before anything is drawn, <code>pbn assess</code> measures the photo against the sheet it will be printed on: resolution, how large the face will be on the canvas, whether the eyes and lips will survive, and the lighting. Every check is reported with its threshold and a fix. This photo passes with two warnings: it is only 512 pixels wide, so it is enlarged 3.1 times, and the face would print 92 mm wide against a 120 mm target. It proposes three crops and says which would work.</p>
-  <figure class="pic"><img src="../projects/img/photo-to-paint/2-assess.jpg" width="1032" height="592" alt="The assessment: the photo with three proposed crops drawn on it, beside each check, its value and its verdict." loading="lazy"><figcaption>2. The assessment, with crop proposals. A photo of a coffee cup is refused outright: the kit is for portraits.</figcaption></figure>
+  <p>Before anything is drawn, <code>pbn assess</code> measures the photo against the sheet it will be printed on: resolution, how large the face will be on the canvas, whether the eyes and lips will survive, and the lighting. Every check is reported with its threshold and a fix. The tool is built for portraits, and a picture with no face is refused; for scenery, <code>--allow-no-face</code> turns “no face found” into a warning and skips the face, eye, lip and lighting checks. Run that way on this painting, the verdict is a warning, and resolution passes: the 1920-pixel file is enlarged 1.27 times, against a limit of 1.5.</p>
+  <figure class="pic"><img src="../projects/img/photo-to-paint/2-assess.jpg" width="1032" height="446" alt="The assessment in scenery mode: the painting, full frame, beside each check, its value and its verdict." loading="lazy"><figcaption>2. The assessment with <code>--allow-no-face</code>: a warning for the missing face, the face checks skipped.</figcaption></figure>
   <h2>The numbered canvas</h2>
   <p>The photo is softened, cut into patches that follow edges, and merged into regions; merging across a strong edge is penalised, so a lip line or an eyelid crease survives. Each region is checked in millimetres: anything thinner than a brush can fill dissolves into its neighbour, and every number is printed at least 2.5 mm tall.</p>
-  <figure class="pic"><img src="../projects/img/photo-to-paint/3-canvas.jpg" width="900" height="1274" alt="The canvas to print: the portrait as thin grey outlines, each region carrying its paint number." loading="lazy"><figcaption>3. The canvas: 462 regions, printed at 300 dpi on a 59.4 by 84.1 cm sheet.</figcaption></figure>
-  <figure class="pic"><img src="../projects/img/photo-to-paint/3-canvas-detail.jpg" width="900" height="878" alt="A close look at the canvas: outlined regions of the hair, each with a number." loading="lazy"><figcaption>A close look: every number sits inside its region, at a size you can read with a brush in hand.</figcaption></figure>
+  <figure class="pic"><img src="../projects/img/photo-to-paint/3-canvas.jpg" width="900" height="636" alt="The canvas to print: the painting as thin grey outlines, each region carrying its paint number." loading="lazy"><figcaption>3. The canvas: 1,157 regions, printed at 300 dpi on an 84.1 by 59.4 cm sheet.</figcaption></figure>
+  <figure class="pic"><img src="../projects/img/photo-to-paint/3-canvas-detail.jpg" width="900" height="878" alt="A close look at the canvas: outlined regions of the temple&#x27;s dome, each with a number." loading="lazy"><figcaption>A close look: every number sits inside its region, at a size you can read with a brush in hand.</figcaption></figure>
   <h2>Colours you can buy</h2>
   <p>Each region's colour is snapped to something a person can actually mix. The legend keys every number to a swatch, and the colour index says how much of the canvas each one covers, so the biggest colours are mixed first.</p>
-  <figure class="pic"><img src="../projects/img/photo-to-paint/4-legend.jpg" width="760" height="1075" alt="The paint legend: 24 numbered swatches with their share of the canvas." loading="lazy"><figcaption>4. The legend.</figcaption></figure>
+  <figure class="pic"><img src="../projects/img/photo-to-paint/4-legend.jpg" width="760" height="1075" alt="The paint legend: 19 numbered swatches with their share of the canvas." loading="lazy"><figcaption>4. The legend.</figcaption></figure>
   <figure class="pic"><img src="../projects/img/photo-to-paint/5-recipes.jpg" width="760" height="1075" alt="A page of mixing recipes: each colour as millilitres of named tubes from a 12-colour acrylic set, and how many tubes to buy." loading="lazy"><figcaption>5. Recipes in millilitres for a 12-tube set, and what to buy.</figcaption></figure>
   <h2>The guide</h2>
-  <p>The painting guide says what order to paint in (darks first, details last, two coats for the lights), which brush and stroke suit skin, hair and fabric, and then gives one check page per colour with every region of that colour marked, so nothing is missed.</p>
+  <p>The painting guide says what order to paint in (darks first, details last, two coats for the lights), which brush and stroke suit skin, hair, fabric, foliage, and sky, walls and water, and then gives one check page per colour with every region of that colour marked, so nothing is missed.</p>
   <figure class="pic"><img src="../projects/img/photo-to-paint/6-guide-order.jpg" width="760" height="1075" alt="A guide page: the order of painting and advice on brushes and strokes." loading="lazy"><figcaption>6. The order of painting, and strokes.</figcaption></figure>
   <figure class="pic"><img src="../projects/img/photo-to-paint/6-guide-check.jpg" width="620" height="876" alt="A check page: the canvas in grey with every region of one colour filled in magenta." loading="lazy"><figcaption>One check page per colour: magenta is this colour, grey is already painted.</figcaption></figure>
   <h2>What it will look like</h2>
   <p>The preview paints every region in its mixed colour. It is the picture on the box, and it is also the test: if the preview does not look like the photo, the kit is not shipped.</p>
-  <figure class="pic"><img src="../projects/img/photo-to-paint/7-preview.jpg" width="760" height="760" alt="The painted preview: the portrait in flat areas of the 24 mixed colours." loading="lazy"><figcaption>7. The preview.</figcaption></figure>
-  <figure class="pic"><img src="../projects/img/photo-to-paint/8-coffee-canvas.jpg" width="760" height="921" alt="A second canvas made from a photo of a coffee cup: outlined regions with numbers." loading="lazy"><figcaption>The same tool on the second demo photo, with <code>pbn generate</code>: 257 regions. Its 24 requested colours collapsed to 8 distinct paints, and the tool says so.</figcaption></figure>
-  <h2>Status and known gaps</h2>
-  <p>It runs today; the kit above was generated on 17 November 2026. The bundled paint palettes are approximations, because paint makers do not publish colour data; a calibration command measures your own tubes from a photographed swatch grid. Portraits need extra skin tones. Pigment mixing uses Mixbox, which is licensed for non-commercial use.</p>
+  <figure class="pic"><img src="../projects/img/photo-to-paint/7-preview.jpg" width="760" height="500" alt="The painted preview: the painting in flat areas of the 19 mixed colours." loading="lazy"><figcaption>7. The preview.</figcaption></figure>
   <div class="next">
     <div><span>Next project</span><a href="../projects/anima.html">anima</a></div>
     <div><span>Contact</span><a href="../contact/index.html">Write to me</a></div>
@@ -86,6 +91,7 @@
 </main>
 <a class="back-fab" href="../work/index.html#p-photo-to-paint" data-back aria-label="Back to Work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11.5 6.5L6 12l5.5 5.5"/></svg></a>
 <footer class="foot"><span>Mohit Dhawan, Bengaluru</span><span><a href="mailto:mohit.dhawan2510@gmail.com?subject=Project%20enquiry">Write to me</a></span></footer>
+<script type="module">import("../js/painting.bundle.js").then((m) => m.mountPaintingEmbed(document.querySelector(".p2p-stage")));</script>
 <script>window.SITE_ROOT = "../";</script>
 <script src="../js/site.js"></script>
 </body>
