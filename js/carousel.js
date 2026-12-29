@@ -13,13 +13,15 @@
     const DRIFT = 22;                                                   // px a second, while nobody is looking closely
 
     function measure() {
-      root.classList.remove("static");
+      root.classList.remove("static", "scrolls");
       const cards = Array.from(track.children).filter(c => !c.dataset.clone);
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       step = cards[0].getBoundingClientRect().width + gap;
       set = step * cards.length;
       const cs = getComputedStyle(root), fits = set - gap <= root.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1;
       if (fits) { root.classList.add("static"); looping = false; track.style.transform = ""; clones(false); return; }
+      // a row loops only when it is long enough that no card can be on screen twice; a shorter row scrolls end to end
+      if (set - step < root.clientWidth) { root.classList.add("scrolls"); looping = false; track.style.transform = ""; clones(false); return; }
       looping = true; clones(true);
       x = ((x % set) + set) % set; paint();
     }
@@ -93,7 +95,7 @@
     view.addEventListener("wheel", e => { if (!looping || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); target = null; x += e.deltaX; v = e.deltaX * 30; wrap(); paint(); held = true; go(); }, { passive: false });
 
     // previous and next, and the arrow keys
-    const nudge = dir => { if (!looping) return; target = null; v = 0; settle(dir); held = true; go(); sound.play("step"); };
+    const nudge = dir => { if (root.classList.contains("scrolls")) { root.scrollBy({ left: dir * step, behavior: "smooth" }); sound.play("step"); return; } if (!looping) return; target = null; v = 0; settle(dir); held = true; go(); sound.play("step"); };
     root.querySelectorAll("[data-car]").forEach(b => b.addEventListener("click", () => nudge(+b.dataset.car)));
     root.addEventListener("keydown", e => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;

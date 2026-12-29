@@ -217,19 +217,25 @@ a.dive:hover { color: var(--hot-ink); border-color: var(--hot); }
 .kind-h { display: grid; grid-template-columns: minmax(0, var(--col)); gap: 8px; padding-bottom: 20px; }
 .kind-h h2 { font: 500 clamp(30px, 3.9vw, 42px)/1.1 var(--serif); letter-spacing: -.018em; }
 .kind-h p { font: 19px/1.5 var(--serif); color: var(--ink2); text-wrap: pretty; }
-.carousel { position: relative; width: 100vw; margin-left: calc(50% - 50vw); padding-inline: max(var(--pad), calc((100vw - (var(--col) + var(--gap) + var(--side))) / 2)); overflow: hidden; touch-action: pan-y; }
+.carousel { position: relative; width: 100vw; margin-left: calc(50% - 50vw); padding-inline: max(var(--pad), calc((100vw - (var(--col) + var(--gap) + var(--side))) / 2)); overflow: hidden; touch-action: pan-y; padding-block: 12px; margin-block: -12px; }
 .car-track { user-select: none; -webkit-user-select: none; display: flex; gap: 18px; width: max-content; will-change: transform; }
 .carousel.static { overflow: visible; }
 .carousel.static .car-track { width: auto; transform: none !important; }
 .carousel.still .car-track { flex-wrap: wrap; }
 .carousel.static .car-ctl { display: none; }
+.carousel.scrolls { overflow-x: auto; scrollbar-width: none; touch-action: pan-x pan-y; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--pad), calc((100vw - (var(--col) + var(--gap) + var(--side))) / 2)); }
+.carousel.scrolls::-webkit-scrollbar { display: none; }
+.carousel.scrolls .car-track { transform: none !important; }
+.carousel.scrolls .card { scroll-snap-align: start; }
+.carousel.scrolls .car-ctl { position: sticky; left: max(var(--pad), calc((100vw - (var(--col) + var(--gap) + var(--side))) / 2)); width: min(calc(var(--col) + var(--gap) + var(--side)), calc(100vw - 2 * var(--pad))); }
 .card { width: clamp(250px, 26vw, 320px); flex: none; scroll-margin-top: calc(var(--bar) + 24px); }
 .card-a { position: relative; height: 100%; min-height: 196px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; padding: 20px 20px 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--bg); isolation: isolate;
   transition: border-color .25s, transform .6s var(--spring), box-shadow .4s var(--ease-out), background-color .25s; }
 .card-a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--hot) 9%, transparent), transparent 60%); opacity: 0; transition: opacity .4s var(--ease-out); }
 @media (hover: hover) { .card-a:hover { border-color: var(--faint); transform: translateY(-3px); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--ink) 35%, transparent); } .card-a:hover::after { opacity: 1; } .card-a:hover .goes { transform: translateX(5px); stroke: var(--hot-ink); } }
 .card-a:active { transform: translateY(0) scale(.98); transition-duration: .2s; }
-.card:target .card-a { border-color: var(--hot); }
+.card:target .card-a { animation: arrived 2.6s var(--ease-out) both; }
+@keyframes arrived { 0%, 35% { border-color: var(--hot); } 100% { border-color: var(--rule); } }
 .dragging .card-a { pointer-events: none; }
 .card-name { font: 500 22px/1.2 var(--serif); letter-spacing: -.01em; width: fit-content; color: var(--ink); }
 .card-line { font-size: 15px; line-height: 1.5; color: var(--ink2); text-wrap: pretty; }
